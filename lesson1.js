@@ -1,136 +1,118 @@
-/* ===============================
-   LANGUAGE SETUP
-================================ */
-let lang = localStorage.getItem("lang") || "en";
+/*******************************
+ ICT Grade 9 – Lesson 1 Script
+ Data vs Information
+ Author: Bhanuka Hewawasam
+********************************/
 
-/* ===============================
-   QUESTIONS (BILINGUAL)
-================================ */
+/* 🔗 GOOGLE SHEET WEB APP URL */
+const API_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+
+/* ---------------------------
+   QUESTIONS
+----------------------------*/
 let questions = [
   {
-    en: {
-      q: "What is data?",
-      options: [
-        "Processed meaningful facts",
-        "Raw facts and figures",
-        "Final report"
-      ]
+    q: {
+      en: "What is data?",
+      si: "දත්ත කියන්නේ මොනවාද?"
     },
-    si: {
-      q: "දත්ත (Data) යනු කුමක්ද?",
-      options: [
-        "අර්ථවත් ලෙස සැකසූ තොරතුරු",
-        "අමු දත්ත හා අංක",
-        "අවසාන වාර්තාව"
-      ]
-    },
+    options: [
+      { en: "Processed meaningful facts", si: "සකස් කරන ලද වැදගත් තොරතුරු" },
+      { en: "Raw facts and figures", si: "අමු දත්ත සහ අංක" },
+      { en: "Final report", si: "අවසාන වාර්තාව" }
+    ],
     answer: 1
   },
   {
-    en: {
-      q: "What is information?",
-      options: [
-        "Unprocessed data",
-        "Random numbers",
-        "Processed meaningful data"
-      ]
+    q: {
+      en: "What is information?",
+      si: "තොරතුරු කියන්නේ මොනවාද?"
     },
-    si: {
-      q: "තොරතුරු (Information) යනු කුමක්ද?",
-      options: [
-        "සැකසූ නැති දත්ත",
-        "අහඹු අංක",
-        "අර්ථවත් ලෙස සැකසූ දත්ත"
-      ]
-    },
+    options: [
+      { en: "Random numbers", si: "අහඹු අංක" },
+      { en: "Unprocessed data", si: "සකස් නොකළ දත්ත" },
+      { en: "Processed meaningful data", si: "සකස් කළ වැදගත් දත්ත" }
+    ],
     answer: 2
   },
   {
-    en: {
-      q: "Marks list before calculating average is?",
-      options: [
-        "Information",
-        "Data",
-        "Knowledge"
-      ]
+    q: {
+      en: "Which is an example of data?",
+      si: "දත්ත සඳහා උදාහරණයක් කුමක්ද?"
     },
-    si: {
-      q: "සාමාන්‍යය ගණනය කිරීමට පෙර ලකුණු ලැයිස්තුව කුමක්ද?",
-      options: [
-        "තොරතුරු",
-        "දත්ත",
-        "දැනුම"
-      ]
-    },
+    options: [
+      { en: "Exam result sheet", si: "විභාග ප්‍රතිඵල වාර්තාව" },
+      { en: "Marks: 45, 67, 80", si: "ලකුණු: 45, 67, 80" },
+      { en: "Student report", si: "ශිෂ්‍ය වාර්තාව" }
+    ],
     answer: 1
   },
   {
-    en: {
-      q: "Which one is INFORMATION?",
-      options: [
-        "80, 75, 90",
-        "Marks list",
-        "Average = 82"
-      ]
+    q: {
+      en: "Information is used for?",
+      si: "තොරතුරු භාවිතා කරන්නේ?"
     },
-    si: {
-      q: "තොරතුරු (Information) වන එක කුමක්ද?",
-      options: [
-        "80, 75, 90",
-        "ලකුණු ලැයිස්තුව",
-        "සාමාන්‍යය = 82"
-      ]
+    options: [
+      { en: "Decision making", si: "තීරණ ගැනීම සඳහා" },
+      { en: "Typing numbers", si: "අංක ටයිප් කිරීමට" },
+      { en: "Storing data only", si: "දත්ත ගබඩා කිරීම පමණක්" }
+    ],
+    answer: 0
+  },
+  {
+    q: {
+      en: "Data becomes information when?",
+      si: "දත්ත තොරතුරු වන්නේ කවදාද?"
     },
-    answer: 2
+    options: [
+      { en: "It is deleted", si: "එය මකා දැමූ විට" },
+      { en: "It is processed", si: "එය සකස් කළ විට" },
+      { en: "It is random", si: "එය අහඹු වූ විට" }
+    ],
+    answer: 1
   }
 ];
 
-/* ===============================
+/* ---------------------------
    VARIABLES
-================================ */
+----------------------------*/
 let index = 0;
 let score = 0;
 let points = 0;
+let lang = localStorage.getItem("lang") || "en";
 
-let student = localStorage.getItem("studentName");
-let phone = localStorage.getItem("studentPhone");
-
-if (!student || !phone) {
-  window.location.href = "index.html";
-}
-
-/* ===============================
-   SHOW QUESTION
-================================ */
-showQuestion();
-
+/* ---------------------------
+   LOAD QUESTION
+----------------------------*/
 function showQuestion() {
-  let q = questions[index][lang];
+  let q = questions[index];
+  document.getElementById("question").innerText = q.q[lang];
 
-  document.getElementById("question").innerText = q.q;
+  let optionsBox = document.getElementById("options");
+  optionsBox.innerHTML = "";
 
-  let html = "";
   q.options.forEach((opt, i) => {
-    html += `<button onclick="answer(${i})">${opt}</button>`;
+    let btn = document.createElement("button");
+    btn.className = "option";
+    btn.innerText = opt[lang];
+    btn.onclick = () => checkAnswer(i);
+    optionsBox.appendChild(btn);
   });
 
-  document.getElementById("options").innerHTML = html;
-
-  document.getElementById("progress").innerText =
-    `Question ${index + 1} of ${questions.length}`;
+  document.getElementById("count").innerText =
+    "Question " + (index + 1) + " of " + questions.length;
 }
 
-/* ===============================
-   ANSWER CHECK
-================================ */
-function answer(selected) {
+/* ---------------------------
+   CHECK ANSWER
+----------------------------*/
+function checkAnswer(selected) {
   if (selected === questions[index].answer) {
     score++;
-    points += 2;
+    points += 10;
   }
 
   index++;
-
   if (index < questions.length) {
     showQuestion();
   } else {
@@ -138,48 +120,53 @@ function answer(selected) {
   }
 }
 
-/* ===============================
+/* ---------------------------
    FINISH LESSON
-================================ */
+----------------------------*/
 function finishLesson() {
-  let totalPoints = localStorage.getItem("totalPoints");
-  totalPoints = totalPoints ? parseInt(totalPoints) : 0;
-  totalPoints += points;
+  let student = localStorage.getItem("studentName") || "Student";
+  let phone = localStorage.getItem("studentPhone") || "";
 
-  localStorage.setItem("totalPoints", totalPoints);
-  localStorage.setItem("lesson1Score", score);
+  /* SAVE TO GOOGLE SHEET */
+  fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify({
+      name: student,
+      phone: phone,
+      lesson: "Lesson 1 – Data vs Information",
+      score: score + "/" + questions.length,
+      points: points
+    })
+  });
 
   if (score >= 3) {
     localStorage.setItem("lesson1Passed", "yes");
     alert(
-      student +
-      " ✔ PASSED Lesson 1\nScore: " +
-      score +
-      "/" +
-      questions.length +
-      "\nPoints: " +
-      points
+      "🎉 PASSED!\n" +
+      "Score: " + score + "/" + questions.length +
+      "\nPoints: " + points
     );
   } else {
     alert(
-      student +
-      " ✖ Try again\nScore: " +
-      score +
-      "/" +
-      questions.length +
-      "\nPoints: " +
-      points
+      "❌ Try again\n" +
+      "Score: " + score + "/" + questions.length +
+      "\n(Need at least 3 correct)"
     );
   }
 
   window.location.href = "menu.html";
 }
 
-/* ===============================
+/* ---------------------------
    LANGUAGE TOGGLE
-================================ */
+----------------------------*/
 function toggleLang() {
   lang = lang === "en" ? "si" : "en";
   localStorage.setItem("lang", lang);
   showQuestion();
 }
+
+/* ---------------------------
+   START
+----------------------------*/
+window.onload = showQuestion;
