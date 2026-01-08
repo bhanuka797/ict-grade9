@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ICT Grade 9 - Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box">
+    <h2>Welcome</h2>
+    <p id="student"></p>
+
+    <a href="lesson1.html">
+      <button>Lesson 1: Data & Information</button>
+    </a>
+
+    <button>Lesson 2: IPO Cycle 🔒</button>
+    <button>Lesson 3: Hardware 🔒</button>
+
+    <p class="brand-footer">ICT with Bhanuka Hewawasam</p>
+  </div>
+
+  <script>
+  let name = localStorage.getItem("studentName");
+  let phone = localStorage.getItem("studentPhone");
+  let passed = localStorage.getItem("lesson1Passed");
+  let totalPoints = localStorage.getItem("totalPoints");
+
+  totalPoints = totalPoints ? parseInt(totalPoints) : 0;
+
+  let level = "Beginner 🐣";
+  if (totalPoints >= 9) {
+    level = "ICT Master 🏆";
+  } else if (totalPoints >= 5) {
+    level = "Explorer 🚀";
+  }
+
+  document.getElementById("student").innerText =
+    "Student: " + name + " (" + phone + ")";
+  document.getElementById("level").innerText =
+    "Level: " + level + " | Points: " + totalPoints;
+
+  if (passed === "yes") {
+    let l2 = document.getElementById("lesson2");
+    let l3 = document.getElementById("lesson3");
+
+    l2.classList.remove("locked");
+    l3.classList.remove("locked");
+
+    l2.innerText = "Lesson 2: IPO Cycle";
+    l3.innerText = "Lesson 3: Hardware";
+
+    l2.onclick = () => alert("Lesson 2 coming next!");
+    l3.onclick = () => alert("Lesson 3 coming next!");
+  }
+</script>
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ICT Grade 9 - Menu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box">
+    <h2>Welcome</h2>
+   <p id="student"></p>
+<p id="level"></p>
+
+
+    <!-- Lesson 1 (Always Open) -->
+    <a href="lesson1.html">
+      <button>Lesson 1: Data & Information</button>
+    </a>
+
+    <!-- Lesson 2 -->
+    <button id="lesson2" class="locked">
+      Lesson 2: IPO Cycle 🔒
+    </button>
+
+    <!-- Lesson 3 -->
+    <button id="lesson3" class="locked">
+      Lesson 3: Hardware 🔒
+    </button>
+
+    <p class="brand-footer">ICT with Bhanuka Hewawasam</p>
+  </div>
+
+  <script>
+    let name = localStorage.getItem("studentName");
+    let phone = localStorage.getItem("studentPhone");
+    let passed = localStorage.getItem("lesson1Passed");
+
+    document.getElementById("student").innerText =
+      "Student: " + name + " (" + phone + ")";
+
+    if (passed === "yes") {
+      let l2 = document.getElementById("lesson2");
+      let l3 = document.getElementById("lesson3");
+
+      l2.classList.remove("locked");
+      l3.classList.remove("locked");
+
+      l2.innerText = "Lesson 2: IPO Cycle";
+      l3.innerText = "Lesson 3: Hardware";
+
+      l2.onclick = () => alert("Lesson 2 coming next!");
+      l3.onclick = () => alert("Lesson 3 coming next!");
+    }
+  </script>
+
+</body>
+</html>
+
+

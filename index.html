@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ICT Grade 9</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="box">
+    <h1>ICT Grade 9</h1>
+    <p class="brand">ICT with Bhanuka Hewawasam</p>
+    <p>Enter your details to continue</p>
+
+    <input type="text" id="name" placeholder="Your Name">
+
+    <input type="tel" id="phone" placeholder="07XXXXXXXX">
+
+    <select id="grade">
+      <option value="">Select Grade</option>
+      <option value="9">Grade 9</option>
+    </select>
+
+    <small>📩 Results will be sent to this phone number</small>
+
+    <button onclick="startApp()">START</button>
+
+    <p id="error"></p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
