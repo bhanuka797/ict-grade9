@@ -5,7 +5,7 @@
 ********************************/
 
 /* 🔗 GOOGLE SHEET WEB APP URL */
-const API_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+const API_URL = "https://script.google.com/macros/s/AKfycbw2yYAKFI2lFvA_eu7-gKCsQK7ZfqrrSHK39qE-fRknccfOl7XqfY7deq_jD4KCsMJaSw/exec";
 
 /* ---------------------------
    QUESTIONS
@@ -170,3 +170,4 @@ function toggleLang() {
    START
 ----------------------------*/
 window.onload = showQuestion;
+
